@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Stock Inward</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--bg:#d5dbe0;--card:#fff;--ink:#111417;--mute:#535c64;--line:#c3cad0;--red:#c9200f;--soft:#eef1f3;--amber:#8a5200;--done:#1b6b45}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:600;line-height:1.1;margin:0}
+button,input,select{font:inherit;color:inherit}
+button{min-height:44px;border:1px solid var(--ink);background:var(--card);border-radius:8px;padding:8px 16px;font-weight:600;cursor:pointer}
+button.main{background:var(--ink);color:#fff}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #2a6fd6;outline-offset:2px}
+input,select{width:100%;min-height:48px;border:1px solid #89939b;border-radius:8px;background:#fff;padding:10px 12px}
+label,legend{display:block;font-weight:600;margin:0 0 6px;padding:0}
+label i,legend i{font-style:normal;font-weight:400;color:var(--mute);margin-left:6px}
+fieldset{border:0;margin:0;padding:0}
+.wrap{max-width:1120px;margin:auto;padding:0 16px}
+header{background:var(--ink);color:#fff;position:sticky;top:0;z-index:5}
+header .wrap{display:flex;align-items:center;gap:12px;min-height:58px}
+header h1{font-size:20px;flex:1}
+header button{max-width:55%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:none;border-color:#6d767d;color:#fff;font-size:14px;padding:4px 12px}
+nav{background:var(--ink);display:flex;gap:4px}
+nav button{border:0;border-radius:0;color:#c5ccd2;background:none;flex:1;padding:10px 6px;border-bottom:4px solid transparent}
+nav button[aria-current=page]{color:#fff;border-color:#ff4a3b}
+main.wrap{padding:16px 16px 90px}
+.login{max-width:400px;margin:8vh auto;background:var(--card);padding:28px 24px;border-radius:12px;display:grid;gap:16px}
+.login h1{font-size:32px}.login p{margin:0}
+.err{color:var(--red);font-weight:600;margin:0}
+.top{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--card);border-radius:12px;overflow:hidden}
+.top button{border:0;border-radius:0;text-align:left;background:none;padding:14px 16px;font-weight:500;font-size:14px;line-height:1.3;border-right:1px solid var(--line)}
+.top button:last-child{border:0}.top .num{display:block;font-size:clamp(30px,8vw,52px);margin-bottom:4px}
+.top .bad{background:var(--red);color:#fff}
+.tools{display:grid;gap:10px;margin:14px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border-color:#89939b;padding:8px 14px;font-weight:500}
+.chips button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:10px}
+.meta{font-size:14px;color:var(--mute);margin:0 0 10px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.meta button{min-height:0;border:0;background:none;padding:4px 0;text-decoration:underline;font-weight:500}
+#list{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}
+.item{background:var(--card);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.item .open{all:unset;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}
+.item .open:focus-visible{outline:3px solid #2a6fd6;outline-offset:4px}
+.item h3{font-size:20px;overflow-wrap:anywhere}.item .q{font-size:20px;text-align:right}
+.item small{font-size:14px;color:var(--mute);overflow-wrap:anywhere}.item small.r{text-align:right}
+.line{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px}
+.tag{font-weight:600;padding:3px 10px;border-radius:6px;background:var(--soft);font-size:14px}
+.tag.OPEN{background:#ffe9c4;color:var(--amber)}.tag.CLEAR{background:#d9efe3;color:var(--done)}
+.late{color:var(--red);font-weight:600}
+.acts{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;margin-top:auto}
+.empty{background:var(--card);border-radius:12px;padding:32px 20px;text-align:center;grid-column:1/-1}
+.form{background:var(--card);border-radius:12px;padding:20px 18px;display:grid;gap:18px;max-width:620px;margin:auto}
+.form h2{font-size:26px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sug{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.sug button{padding:6px 12px;font-weight:500;font-size:15px;background:var(--soft);border-color:var(--line);text-align:left;overflow-wrap:anywhere}
+.form .main{min-height:56px;font-size:18px}
+.warn{background:#ffe9c4;border-radius:8px;padding:14px;display:grid;gap:10px}.warn p{margin:0}
+.sum{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+.panel{background:var(--card);border-radius:12px;padding:18px}
+.panel h2{font-size:20px;margin-bottom:12px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;margin-bottom:10px;font-size:15px}
+.bar b{font-variant-numeric:tabular-nums}.bar div{grid-column:1/-1;height:10px;background:var(--soft);border-radius:3px;overflow:hidden}
+.bar div i{display:block;height:100%;background:var(--ink)}.bar.hot div i{background:var(--red)}
+dialog{border:0;border-radius:14px;padding:0;width:min(520px,calc(100% - 24px));max-height:88vh;color:var(--ink);background:var(--card)}
+dialog::backdrop{background:rgba(10,14,18,.6)}
+.dlg{padding:20px;display:grid;gap:16px}.dlg h2{font-size:26px;overflow-wrap:anywhere}
+.dlg dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:0}.dlg dt{color:var(--mute)}.dlg dd{margin:0;font-weight:500;overflow-wrap:anywhere}
+ol.steps{list-style:none;margin:0;padding:0}
+ol.steps li{border-left:3px solid var(--ink);padding:0 0 14px 14px;font-size:15px;overflow-wrap:anywhere}ol.steps li:last-child{padding-bottom:0}
+ol.steps span{display:block;color:var(--mute);font-size:14px}
+#toast{position:fixed;left:16px;right:16px;bottom:16px;margin:auto;max-width:480px;background:var(--ink);color:#fff;border-radius:10px;padding:10px 16px;display:flex;align-items:center;gap:12px;min-height:56px;z-index:9;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+#toast.bad{background:var(--red)}#toast span{flex:1}#toast button{background:none;color:#fff;border-color:#fff}
+@media(max-width:480px){.row2{grid-template-columns:minmax(0,1fr) 142px}.top button{padding:12px 10px}}
+</style><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
+<meta name="theme-color" content="#111417"><meta name="robots" content="noindex">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Stock Inward">
+<style>#inst{background:#fff;color:#111417;border-bottom:1px solid #c3cad0}#inst .wrap{display:flex;align-items:center;gap:12px;padding:10px 16px}#inst img{width:44px;height:44px;border-radius:10px}#inst p{flex:1;margin:0;font-size:15px}#inst b{display:block}#inst #x{border:0;padding:8px;font-weight:500}</style>
+</head><body>
+<div id="inst" hidden><div class="wrap"><img src="icon-192.png" alt=""><p id="im"><b>Install Stock Inward</b>ऐप इंस्टॉल करें</p><button class="main" id="ib">Install</button><button id="x" aria-label="Not now">Not now</button></div></div>
+<dialog id="ih"><div class="dlg"><h2>Install on iPhone</h2><ol style="margin:0;padding-left:22px"><li>Open this page in <b>Safari</b>.</li><li>Tap the <b>Share</b> button (square with an arrow).</li><li>Tap <b>Add to Home Screen</b>, then <b>Add</b>.</li></ol><button class="main" id="ic">OK</button></div></dialog>
+<script>window.STOCK_API="https://script.google.com/macros/s/AKfycbzEoktDsdHLSCTnphHMErvmObdgNaUk2p5W_jamZd5Q_5cWPmqu0O_t__82obKAjfVB/exec";
+(function(){var g=function(i){return document.getElementById(i)},ev=null;
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+var on=matchMedia('(display-mode: standalone)').matches||navigator.standalone,ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+if(on)return;
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();ev=e;g('inst').hidden=false});
+window.addEventListener('appinstalled',function(){g('inst').hidden=true});
+if(ios)g('inst').hidden=false;
+g('ib').onclick=function(){if(ev){ev.prompt();ev.userChoice.then(function(){ev=null;g('inst').hidden=true})}else g('ih').showModal()};
+g('ic').onclick=function(){g('ih').close()};g('x').onclick=function(){g('inst').hidden=true}})();</script>
+
+
+<div id="login" class="wrap" hidden><form class="login" id="lf">
+  <h1>Stock Inward</h1><p>Enter your name and the PIN you were given.</p>
+  <div><label for="ln">Your name <i>आपका नाम</i></label><input id="ln" autocomplete="name" maxlength="40" required></div>
+  <div><label for="lp">PIN <i>पिन</i></label><input id="lp" type="password" inputmode="numeric" autocomplete="off" maxlength="6" required></div>
+  <p class="err" id="le" role="alert" hidden></p>
+  <button class="main" id="lb">Sign in</button>
+</form></div>
+
+<div id="app" hidden>
+<header><div class="wrap"><h1>Stock Inward</h1><button id="out"></button></div>
+<nav class="wrap" id="nav"></nav></header>
+<main class="wrap">
+  <section id="v-stock">
+    <div class="top" id="top"></div>
+    <div class="tools">
+      <div class="row2"><input id="q" type="search" placeholder="Brand, supplier, challan" aria-label="Search all stock">
+      <select id="sec" aria-label="Section"><option value="">All sections</option><option>MENS</option><option>WOMENS</option><option>KIDS</option><option>ACCESSORIES</option></select></div>
+      <div class="chips" id="filters"></div>
+    </div>
+    <p class="meta"><span id="count" role="status"></span><button id="ref"></button></p>
+    <div id="list"></div>
+  </section>
+  <section id="v-new" hidden><form class="form" id="nf" novalidate>
+    <h2 id="nt">New stock received</h2>
+    <div><label for="f-supplier">Supplier <i>पार्टी का नाम</i></label><input id="f-supplier" autocomplete="off" maxlength="80"><div class="sug" id="s-supplier"></div></div>
+    <div><label for="f-brand">Brand <i>ब्रांड</i></label><input id="f-brand" autocomplete="off" maxlength="80"><div class="sug" id="s-brand"></div></div>
+    <div class="pair"><div><label for="f-qty">Pieces <i>पीस</i></label><input id="f-qty" inputmode="numeric" maxlength="7" autocomplete="off"></div>
+    <div><label for="f-boxes">Boxes <i>डिब्बे</i></label><input id="f-boxes" inputmode="numeric" maxlength="12" autocomplete="off"></div></div>
+    <fieldset><legend>Section <i>एक या ज़्यादा चुनें</i></legend><div class="chips" id="f-section"></div></fieldset>
+    <div><label for="f-challan">Challan / bill no. <i>चालान नंबर</i></label><input id="f-challan" maxlength="40" autocomplete="off"></div>
+    <fieldset><legend>Where is it kept? <i>माल कहाँ रखा है</i></legend><div class="chips" id="f-location"></div></fieldset>
+    <div class="warn" id="dup" hidden></div>
+    <p class="err" id="ne" role="alert" hidden></p>
+    <button class="main" id="save">Save entry</button>
+    <button type="button" id="cancel" hidden>Cancel</button>
+  </form></section>
+  <section id="v-sum" hidden><div class="sum" id="sum"></div></section>
+</main></div>
+<dialog id="dlg"><div class="dlg" id="dc"></div></dialog>
+<div id="toast" role="status" hidden></div>
+
+<script>
+(function(){
+var OVERDUE=5, NAMES={INWARD:'Received',OPEN:'Open',CLEAR:'Cleared'};
+var SECS=['MENS','WOMENS','KIDS','ACCESSORIES'], LOCS=['WAREHOUSE','SAI KI TAKIYA','STORE'];
+var ROLE={guard:'Guard',manager:'Purchase manager',team:'Team'};
+var $=function(i){return document.getElementById(i)};
+var me=null,rows=[],found=null,filter='pending',view='stock',lists=null,editing=null,once='',loadedAt=0,busy={},tt,qt,seq=0;
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return'&#'+c.charCodeAt(0)+';'})}
+function mem(k,v){try{if(v===undefined)return localStorage.getItem(k);v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){return null}}
+function call(fn,args){return window.STOCK_API?post(fn,args):new Promise(function(ok,no){
+  var r=google.script.run.withSuccessHandler(function(x){
+    if(x&&x.err){if(x.auth)signOut(x.err);no(new Error(x.err))}else if(x)ok(x.ok);else no(new Error('No answer from the sheet. Try again.'))
+  }).withFailureHandler(function(){no(new Error('No connection. Check the internet and try again.'))});
+  r[fn].apply(r,args)})}
+function post(fn,args){var stop=new AbortController(),t=setTimeout(function(){stop.abort()},45000);
+  return fetch(window.STOCK_API,{method:'POST',body:JSON.stringify({fn:fn,args:args}),signal:stop.signal}).then(function(r){return r.json()})
+  .catch(function(){throw new Error('No connection. Check the internet and try again.')})
+  .then(function(x){clearTimeout(t);if(x.err){if(x.auth)signOut(x.err);throw new Error(x.err)}return x.ok},function(e){clearTimeout(t);throw e})}
+function api(a,d){return call('api',[me.token,a,d||{}])}
+function toast(m,bad,act,fn){clearTimeout(tt);var t=$('toast');t.className=bad?'bad':'';t.innerHTML='<span></span>';t.firstChild.textContent=m;
+  if(act){var b=document.createElement('button');b.textContent=act;b.onclick=function(){t.hidden=true;fn()};t.appendChild(b)}
+  t.hidden=false;tt=setTimeout(function(){t.hidden=true},act?9000:5000)}
+
+/* entries: [id,time,supplier,brand,qty,boxes,section,challan,location,status] */
+function obj(r){return{id:r[0],t:r[1],supplier:r[2],brand:r[3],qty:r[4],boxes:r[5],section:r[6],challan:r[7],location:r[8],status:r[9]}}
+function day(t){var d=new Date(t);return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5}
+function age(o){return Math.max(0,day(Date.now())-day(o.t))}
+function late(o){return o.status!=='CLEAR'&&age(o)>=OVERDUE}
+function num(x){return parseInt(x,10)||0}
+function fmt(n){return n.toLocaleString('en-IN')}
+function date(t,time){var o={day:'numeric',month:'short',year:'numeric'};if(time){o.hour='numeric';o.minute='2-digit'}return new Date(t).toLocaleString('en-IN',o)}
+function pend(){return rows.filter(function(o){return o.status!=='CLEAR'})}
+function inSec(o,s){var x=o.section.toUpperCase().replace(/LADIES|WOMEN\W?S?/g,'WOMENS');if(s==='MENS')return /(^|[^O])MENS?/.test(x.replace(/WOMENS/g,''));return x.indexOf(s)>=0}
+function find(id){return rows.concat(found||[]).filter(function(o){return o.id===id})[0]}
+
+/* sign in */
+$('lf').onsubmit=function(e){e.preventDefault();$('lb').disabled=true;$('le').hidden=true;
+  call('login',[$('ln').value,$('lp').value]).then(function(u){me=u;mem('stockUser',JSON.stringify(u));$('lp').value='';start()})
+  .catch(function(x){$('le').textContent=x.message;$('le').hidden=false}).then(function(){$('lb').disabled=false})};
+function signOut(msg){me=null;mem('stockUser',null);rows=[];found=null;if($('dlg').open)$('dlg').close();$('app').hidden=true;$('login').hidden=false;if(msg){$('le').textContent=msg;$('le').hidden=false}}
+$('out').onclick=function(){signOut()};
+
+function start(){
+  $('login').hidden=true;$('app').hidden=false;$('le').hidden=true;
+  $('out').textContent='Sign out '+me.name;
+  var tabs=[['stock','Stock']];if(me.role!=='team')tabs.push(['new','New entry']);tabs.push(['sum','Summary']);
+  $('nav').innerHTML=tabs.map(function(t){return'<button data-v="'+t[0]+'">'+t[1]+'</button>'}).join('');
+  resetForm();draw();go(me.role==='guard'?'new':'stock');load()}
+$('nav').onclick=function(e){var v=e.target.dataset.v;if(!v)return;if(v==='new'&&editing)resetForm();go(v)};
+function go(v){view=v;['stock','new','sum'].forEach(function(x){$('v-'+x).hidden=x!==v});
+  Array.prototype.forEach.call($('nav').children,function(b){b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')});
+  if(v==='new'&&!lists)api('lists').then(function(l){lists=l;suggest()}).catch(function(){});
+  window.scrollTo(0,0)}
+
+function load(say){if(!me)return Promise.resolve();$('ref').textContent='Refreshing…';
+  return api('data').then(function(d){rows=d.rows.map(obj);loadedAt=Date.now();draw();if(say)toast('List is up to date')})
+  .catch(function(e){if(me){toast(e.message,true);draw()}})}
+$('ref').onclick=function(){load(true);if(found)search()};
+setInterval(function(){if(me&&!document.hidden&&!Object.keys(busy).length)load()},60000);
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&me&&Date.now()-loadedAt>30000)load()});
+
+/* stock list */
+$('filters').onclick=$('top').onclick=function(e){var b=e.target.closest('[data-f]');if(b){filter=b.dataset.f;$('q').value='';found=null;draw()}};
+$('sec').onchange=draw;
+$('q').oninput=function(){clearTimeout(qt);seq++;if($('q').value.trim().length<2){found=null;draw();return}qt=setTimeout(search,450)};
+function search(){var n=++seq,q=$('q').value.trim();if(q.length<2)return;$('count').textContent='Searching all records…';
+  api('search',{q:q}).then(function(r){if(n===seq){found=r.map(obj);draw()}}).catch(function(e){toast(e.message,true)})}
+function draw(){
+  var p=pend(),l=p.filter(late),pcs=p.reduce(function(a,o){return a+num(o.qty)},0),wait=!loadedAt;
+  $('top').innerHTML=[['pending',p.length,'consignments pending'],['pending',fmt(pcs),'pieces pending'],['late',l.length,'overdue, '+OVERDUE+' days or more']]
+    .map(function(x,i){return'<button data-f="'+x[0]+'"'+(i===2&&l.length?' class="bad"':'')+'><span class="num">'+(wait?'–':x[1])+'</span>'+x[2]+'</button>'}).join('');
+  $('filters').innerHTML=[['pending','Pending'],['late','Overdue'],['today','Received today'],['CLEAR','Cleared'],['all','All recent']]
+    .map(function(x){return'<button data-f="'+x[0]+'" aria-pressed="'+(!found&&filter===x[0])+'">'+x[1]+'</button>'}).join('');
+  var s=$('sec').value,a=(found||rows).filter(function(o){
+    if(s&&!inSec(o,s))return false;if(found)return true;
+    return filter==='all'||(filter==='pending'?o.status!=='CLEAR':filter==='late'?late(o):filter==='today'?age(o)===0:o.status===filter)});
+  a.sort(function(x,y){return!found&&(filter==='pending'||filter==='late')?x.t-y.t:y.t-x.t});
+  var total=a.length;a=a.slice(0,150);
+  $('count').textContent=wait?'Loading stock…':found?(total>=150?'Latest 150 matches':total+(total===1?' match':' matches')+' in all records'):total+(total===1?' entry':' entries')+(filter==='pending'||filter==='late'?', oldest first':filter==='all'||filter==='CLEAR'?' from the last 45 days. Search to see older ones':'')+(total>150?' (150 shown)':'');
+  $('ref').textContent=loadedAt?'Updated '+new Date(loadedAt).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'})+' · Refresh':'Refresh';
+  $('list').innerHTML=a.map(card).join('')||(wait?'':'<p class="empty">'+(found?'No stock matches that search.':filter==='late'?'Nothing is overdue.':filter==='today'?'No stock received yet today.':'No stock here.')+'</p>');
+  drawSum(p)}
+function ageText(o){var n=age(o);if(o.status==='CLEAR')return'Received '+date(o.t);return n===0?'Received today':n===1?'Waiting 1 day':'Waiting '+n+' days'}
+function boxes(o){return !o.boxes?'':/^\d+$/.test(o.boxes)?o.boxes+(o.boxes==='1'?' box':' boxes'):o.boxes}
+function acts(o){if(me.role!=='manager')return'';var d=busy[o.id]?' disabled':'';
+  var b=function(to,t,m){return'<button data-to="'+to+'" data-id="'+esc(o.id)+'"'+(m?' class="main"':'')+d+'>'+t+'</button>'};
+  return'<div class="acts">'+(o.status==='CLEAR'?b('INWARD','Move back to pending'):(o.status==='INWARD'?b('OPEN','Mark open'):b('INWARD','Back to received'))+b('CLEAR','Mark cleared',1))+'</div>'}
+function card(o){return'<article class="item"><button class="open" data-show="'+esc(o.id)+'"><h3>'+esc(o.brand)+'</h3><span class="num q">'+esc(fmt(num(o.qty)))+' pcs</span><small>'+esc(o.supplier)+'</small><small class="r">'+esc(boxes(o))+'</small><small>'+esc(o.section)+' · '+esc(o.location)+'</small><small class="r">'+(o.challan?'No. '+esc(o.challan):'')+'</small></button><div class="line"><span class="tag '+o.status+'">'+NAMES[o.status]+'</span><span'+(late(o)?' class="late"':'')+'>'+ageText(o)+'</span></div>'+acts(o)+'</article>'}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-to]'),s=e.target.closest('[data-show]');
+  if(b)change(b.dataset.id,b.dataset.to);else if(s)show(s.dataset.show)});
+function change(id,to,undo){var o=find(id);if(!o||busy[id])return;var from=o.status;
+  var set=function(v){rows.concat(found||[]).forEach(function(x){if(x.id===id)x.status=v})};
+  busy[id]=1;set(to);if($('dlg').open)$('dlg').close();draw();
+  api('status',{id:id,to:to,from:from}).then(function(){delete busy[id];draw();
+    undo?toast('Undone'):toast(o.brand+': '+NAMES[to].toLowerCase(),false,'Undo',function(){change(id,from,true)})})
+  .catch(function(e){delete busy[id];set(from);if(me){draw();load().then(function(){toast(e.message,true)})}})}
+
+/* detail */
+function show(id){var o=find(id);if(!o)return;
+  var f=[['Status',NAMES[o.status]],['Pieces',fmt(num(o.qty))],['Boxes',o.boxes],['Supplier',o.supplier],['Section',o.section],['Challan / bill',o.challan],['Kept at',o.location],['Received',date(o.t,true)]];
+  $('dc').innerHTML='<h2>'+esc(o.brand)+'</h2><dl>'+f.filter(function(x){return x[1]}).map(function(x){return'<dt>'+x[0]+'</dt><dd>'+esc(x[1])+'</dd>'}).join('')+'</dl><ol class="steps" id="hist"><li>Loading history…</li></ol>'+acts(o)+(me.role==='manager'?'<button id="ed">Correct details</button>':'')+'<button id="cl">Close</button>';
+  $('cl').onclick=function(){$('dlg').close()};if($('ed'))$('ed').onclick=function(){$('dlg').close();edit(o)};
+  $('dlg').dataset.id=id;$('dlg').showModal();
+  api('history',{id:id}).then(function(h){if($('dlg').dataset.id!==id||!$('hist'))return;
+    var li=h.map(function(x){var what=x[1]==='RECEIVED'?'Received and entered':x[1]==='EDITED'?'Details corrected':'Changed from '+NAMES[x[2]]+' to '+NAMES[x[3]];return'<li>'+esc(what)+' by '+esc(x[4])+'<span>'+date(x[0],true)+(x[6]?' · '+esc(x[6]):'')+'</span></li>'});
+    if(!h.some(function(x){return x[1]==='RECEIVED'}))li.unshift('<li>Received<span>'+date(o.t,true)+' · entered outside this app</span></li>');
+    $('hist').innerHTML=li.join('')}).catch(function(){if($('hist'))$('hist').innerHTML='<li>History could not be loaded.</li>'})}
+$('dlg').onclick=function(e){if(e.target===$('dlg'))$('dlg').close()};
+
+/* entry form */
+function chips(id,opts,on){$(id).innerHTML=opts.map(function(x){return'<button type="button" data-c="'+esc(x)+'" aria-pressed="'+(on.indexOf(x)>=0)+'">'+esc(x.charAt(0)+x.slice(1).toLowerCase())+'</button>'}).join('')}
+function picked(id){return Array.prototype.filter.call($(id).children,function(b){return b.getAttribute('aria-pressed')==='true'}).map(function(b){return b.dataset.c})}
+$('f-section').onclick=function(e){var b=e.target.closest('[data-c]');if(b)b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')};
+$('f-location').onclick=function(e){var b=e.target.closest('[data-c]');if(b)Array.prototype.forEach.call(this.children,function(x){x.setAttribute('aria-pressed',x===b)})};
+function newOnce(){once=Date.now().toString(36)+Math.random().toString(36).slice(2)}
+function resetForm(){editing=null;$('nf').reset();chips('f-section',SECS,[]);chips('f-location',LOCS,['WAREHOUSE']);$('nt').textContent='New stock received';$('save').textContent='Save entry';$('cancel').hidden=true;$('dup').hidden=true;$('ne').hidden=true;newOnce();suggest()}
+function edit(o){resetForm();editing=o.id;['supplier','brand','qty','boxes','challan'].forEach(function(k){$('f-'+k).value=o[k]});
+  var on=SECS.filter(function(s){return inSec(o,s)}),loc=o.location.toUpperCase();
+  chips('f-section',SECS,on);chips('f-location',LOCS.indexOf(loc)<0?LOCS.concat(loc):LOCS,[loc]);
+  $('nt').textContent='Correct details';$('save').textContent='Save changes';$('cancel').hidden=false;$('s-supplier').innerHTML=$('s-brand').innerHTML='';go('new')}
+$('cancel').onclick=function(){resetForm();go('stock')};
+function norm(s){return s.toUpperCase().replace(/[^A-Z0-9]/g,'')}
+function match(list,v){var k=norm(v);if(!k)return[];var a=[],b=[];list.forEach(function(x){var n=norm(x).indexOf(k);if(n===0)a.push(x);else if(n>0)b.push(x)});return a.concat(b)}
+function sug(id,list,v){$('s-'+id).innerHTML=list.filter(function(x){return x!==v}).slice(0,5).map(function(x){return'<button type="button" data-s="'+esc(x)+'">'+esc(x)+'</button>'}).join('')}
+function supBrands(){var k=norm($('f-supplier').value),s=lists&&lists.suppliers.filter(function(x){return norm(x[0])===k})[0];return s?s[1]:[]}
+function exact(list,v){return list.indexOf(v)>=0}
+function suggest(){if(!lists)return;var s=$('f-supplier').value.trim(),b=$('f-brand').value.trim(),names=lists.suppliers.map(function(x){return x[0]});
+  sug('supplier',s&&!exact(names,s)?match(names,s):[],s);sug('brand',b?(exact(lists.brands,b)?[]:match(lists.brands,b)):supBrands(),b)}
+$('f-supplier').oninput=$('f-brand').oninput=suggest;
+['supplier','brand'].forEach(function(k){$('s-'+k).onclick=function(e){var b=e.target.closest('[data-s]');if(!b)return;$('f-'+k).value=b.dataset.s;suggest();$(k==='supplier'?'f-brand':'f-qty').focus({preventScroll:true})}});
+$('nf').onsubmit=function(e){e.preventDefault();save(false)};
+$('nf').addEventListener('input',function(){$('dup').hidden=true;$('ne').hidden=true});
+function bad(m,id){$('ne').textContent=m;$('ne').hidden=false;if(id)$(id).focus()}
+function save(sure){
+  var d={sure:sure,once:once,id:editing,section:picked('f-section').join(' + '),location:picked('f-location')[0]||''};
+  ['supplier','brand','qty','boxes','challan'].forEach(function(k){d[k]=$('f-'+k).value.trim()});
+  if(!d.supplier)return bad('Enter the supplier name. पार्टी का नाम लिखें।','f-supplier');
+  if(!d.brand)return bad('Enter the brand. ब्रांड लिखें।','f-brand');
+  if(!/^[1-9]\d*$/.test(d.qty))return bad('Enter the number of pieces. पीस की गिनती लिखें।','f-qty');
+  if(!d.section)return bad('Choose a section. सेक्शन चुनें।');
+  $('ne').hidden=true;$('save').disabled=true;$('save').textContent='Saving…';
+  api(editing?'edit':'add',d).then(function(r){
+    if(r.duplicate){var o=obj(r.duplicate);$('dup').innerHTML='<p><b>This challan is already entered.</b><br>'+esc(o.brand)+', '+esc(o.qty)+' pcs, on '+date(o.t)+'. Is this a different consignment?</p><button type="button" class="main" id="yes">Yes, save it anyway</button><button type="button" id="no">No, clear the form</button>';
+      $('dup').hidden=false;$('yes').onclick=function(){$('dup').hidden=true;save(true)};$('no').onclick=resetForm;$('dup').scrollIntoView({block:'center'});return}
+    var ed=editing;resetForm();toast(ed?'Changes saved':'Saved: '+d.brand+', '+d.qty+' pcs');if(ed)go('stock');window.scrollTo(0,0);load()})
+  .catch(function(x){if(me)bad(x.message)}).then(function(){$('save').disabled=false;$('save').textContent=editing?'Save changes':'Save entry'})}
+
+/* summary */
+function group(a,k){var m={};a.forEach(function(o){var g=k(o);m[g]=(m[g]||0)+num(o.qty)});return Object.keys(m).map(function(x){return[x,m[x]]}).sort(function(x,y){return y[1]-x[1]})}
+function bars(t,a,hot,unit){var mx=Math.max.apply(null,a.map(function(x){return x[1]}).concat(1));return'<div class="panel"><h2>'+t+'</h2>'+(a.map(function(x){return'<div class="bar'+(hot&&hot(x[0])?' hot':'')+'"><span>'+esc(x[0])+'</span><b>'+fmt(x[1])+' '+unit+'</b><div><i style="width:'+x[1]/mx*100+'%"></i></div></div>'}).join('')||'<p>Nothing pending.</p>')+'</div>'}
+function drawSum(p){
+  var B=['Today','1 to 2 days','3 to 4 days','5 to 9 days','10 days or more'],by={};
+  p.forEach(function(o){var n=age(o),k=B[n<1?0:n<3?1:n<5?2:n<10?3:4];by[k]=(by[k]||0)+num(o.qty)});
+  var t=day(Date.now()),week=[];
+  for(var i=0;i<7;i++){var n=0;rows.forEach(function(o){if(day(o.t)===t-i)n+=num(o.qty)});var d=new Date();d.setDate(d.getDate()-i);week.push([i?d.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'}):'Today',n])}
+  $('sum').innerHTML=bars('Pending by waiting time',B.map(function(b){return[b,by[b]||0]}),function(x){return x===B[3]||x===B[4]},'pcs')+
+    bars('Pending by section',group(p,function(o){return o.section.toUpperCase()||'NOT GIVEN'}),null,'pcs')+
+    bars('Pending by brand',group(p,function(o){return o.brand.toUpperCase()}).slice(0,12),null,'pcs')+
+    bars('Pending by location',group(p,function(o){return o.location.toUpperCase()}),null,'pcs')+
+    bars('Received in the last 7 days',week,null,'pcs')}
+
+try{me=JSON.parse(mem('stockUser'))}catch(e){}
+if(me&&me.token)start();else $('login').hidden=false;
+})();
+</script></body></html>
